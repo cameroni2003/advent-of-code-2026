@@ -1,3 +1,15 @@
+
+function adjustInput(input: string, sequence: string): string {
+  let returnVal = "";
+  const stringArray = input.split("")
+
+  sequence.split("").reverse().forEach((char) => {
+    returnVal += stringArray.filter((c) => c === char).join("");
+  });
+
+  return returnVal;
+}
+
 async function main() {
   const file = Bun.file("src/data.txt");
   if (!file.size) return console.log("no data to process");
@@ -12,7 +24,9 @@ async function main() {
   let movement = 0;
   let workingWaypoints = waypointStr;
 
-  for (const char of line) {
+  const adjustedInput = adjustInput(line, waypointStr);
+
+  for (const char of adjustedInput) {
     let index;
     do {
       index = workingWaypoints.indexOf(char);
